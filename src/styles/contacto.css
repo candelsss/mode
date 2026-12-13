@@ -1,5 +1,5 @@
 .Contacto {
-    padding: 3rem;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -135,6 +135,10 @@
 
     /* Versión desktop: dos bloques lado a lado */
     @media (min-width: 768px) {
+        .Contacto {
+            padding: 3rem;
+        }
+
         .Imagen-direccion{
             width: 80%;
         }
