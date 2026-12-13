@@ -1,0 +1,85 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+
+:root{
+
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+
+    --bckground:rgb(236, 234, 229);
+    --text: rgb(43, 43, 43);
+    --text-secondary:rgb(74, 71, 63);
+}
+
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+
+
+body{
+    background-color: var(--bckground);
+}
+
+/* Ocultar barras de scroll en toda la web (el scroll sigue funcionando) */
+html{
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar{
+    display: none;
+}
+
+
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.cargando{
+    font-style: oblique;
+    color: var(--text-secondary);
+}
+
+
+
+
+/* tablet */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    :root{
+        font-size: 16px;
+    }
+
+
+  }
+
+
+
+/* Dekstop */
+  @media (min-width: 1025px) {
+
+
+    :root{
+        font-size: 16px;
+    }
+  }

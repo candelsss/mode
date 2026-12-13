@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Header } from '../../components/Header';
+import { ProyectoViewer } from '../../components/ProyectoViewer';
+import { proyectos } from '../../data/proyectos';
+import logo from '../../assets/img/mode-logo.png';
+
+export async function getStaticPaths() {
+	return proyectos.map((proyecto) => ({
+		params: { slug: proyecto.slug },
+		props: { proyecto },
+	}));
+}
+
+const { proyecto } = Astro.props;
+
+const logoOptimized = (await getImage({ src: logo, width: 400, format: 'webp' })).src;
+
+const imagenes = await Promise.all(
+	proyecto.imagenes.map(async (src) => (await getImage({ src, width: 900, format: 'webp', inferSize: true })).src)
+);
+---
+
+<BaseLayout
+	title={`Proyecto ${proyecto.nombre}`}
+	description={`Proyecto de arquitectura ${proyecto.nombre}, realizado por Mode Estudio en Valencia.`}
+	image={proyecto.portada}
+>
+	<Header logoSrc={logoOptimized} />
+
+	<main class="Main-proyecto">
+		<h1 class="Main-titulo">{proyecto.nombre}</h1>
+		<section aria-label={`Galería de imágenes del proyecto ${proyecto.nombre}`}>
+			<ProyectoViewer client:load imagenes={imagenes} />
+		</section>
+	</main>
+</BaseLayout>

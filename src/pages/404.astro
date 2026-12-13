@@ -1,0 +1,17 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Header } from '../components/Header';
+import logo from '../assets/img/mode-logo.png';
+
+const logoOptimized = (await getImage({ src: logo, width: 400, format: 'webp' })).src;
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+	<Header logoSrc={logoOptimized} />
+	<main style="padding: 3rem; text-align: center;">
+		<h1>Página no encontrada</h1>
+		<p>El proyecto o la página que buscas no existe.</p>
+		<p><a href="/proyectos">Ver proyectos de Mode Estudio</a></p>
+	</main>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Header } from '../../components/Header';
+import { ProjectGallery } from '../../components/ProjectGallery';
+import { proyectos } from '../../data/proyectos';
+import logo from '../../assets/img/mode-logo.png';
+
+const logoOptimized = (await getImage({ src: logo, width: 400, format: 'webp' })).src;
+
+const proyectosOptimizados = await Promise.all(
+	proyectos.map(async (p) => ({
+		...p,
+		portada: (await getImage({ src: p.portada, width: 540, format: 'webp', inferSize: true })).src,
+	}))
+);
+---
+
+<BaseLayout
+	title="Proyectos"
+	description="Proyectos de arquitectura realizados por Mode Estudio en Valencia: viviendas, reformas y diseño de interiores."
+>
+	<Header logoSrc={logoOptimized} />
+
+	<main class="Main">
+		<h1 class="sr-only">Proyectos de arquitectura de Mode Estudio en Valencia</h1>
+		<ProjectGallery client:load proyectos={proyectosOptimizados} />
+	</main>
+</BaseLayout>

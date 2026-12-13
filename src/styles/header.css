@@ -1,0 +1,88 @@
+
+.spacer {
+    flex: 1;
+}
+
+.Header{
+    padding:2rem ;
+    background: none;
+    position: sticky;
+    top: 0;
+    background-color: var(--bckground);
+    z-index: 1;
+    width: 100%;
+
+}
+
+
+
+.Header-ul{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    justify-content: space-between;
+
+
+}
+
+
+.Header-logo{
+    width: 100px;
+    height: auto;
+
+}
+
+
+.Header-nav-links{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.Header-nav-link{
+    font-size: 0.8rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    position: relative;
+    transition: opacity 0.25s ease;
+}
+
+.Header-nav-link::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -4px;
+    height: 1px;
+    background: var(--text);
+    transition: right 0.3s ease;
+}
+
+.Header-nav-link:hover::after{
+    right: 0;
+}
+
+
+a{
+    text-decoration: none;
+}
+
+/* Dekstop */
+  @media (min-width: 1025px) {
+
+
+.Header-logo{
+    width: 150px;
+}
+
+.Header-nav-links{
+    gap: 2.5rem;
+}
+
+.Header-nav-link{
+    font-size: 0.85rem;
+}
+
+  }

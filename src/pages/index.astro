@@ -1,0 +1,27 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { IntroSlider } from '../components/IntroSlider';
+
+import h1 from '../assets/img/H1.jpg';
+import h2 from '../assets/img/H2.jpg';
+import h3 from '../assets/img/H3.jpg';
+import h4 from '../assets/img/H4.jpg';
+import h5 from '../assets/img/H5.jpg';
+import h6 from '../assets/img/H6.jpg';
+import logo from '../assets/img/mode-logo.png';
+
+const sources = [h1, h2, h3, h4, h5, h6];
+const images = await Promise.all(
+	sources.map(async (src) => (await getImage({ src, width: 1600, format: 'webp' })).src)
+);
+const logoOptimized = (await getImage({ src: logo, width: 660, format: 'webp' })).src;
+---
+
+<BaseLayout
+	title="Inicio"
+	description="Mode Estudio, estudio de arquitectura en Valencia. Proyectos de arquitectura, reforma y diseño de interiores."
+>
+	<h1 class="sr-only">Mode Estudio · Estudio de arquitectura en Valencia</h1>
+	<IntroSlider client:load images={images} logoSrc={logoOptimized} />
+</BaseLayout>

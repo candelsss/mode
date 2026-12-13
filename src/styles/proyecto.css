@@ -1,0 +1,77 @@
+
+
+.Main-proyecto{
+
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+    min-height: 100vh;
+    padding: 1rem 2rem;
+}
+
+
+
+.Main-titulo{
+
+  font-size: 2rem;
+  font-weight: 400;
+  font-style: oblique;
+  color: var(--text);
+  position: sticky;
+  top: 6rem;
+  z-index: 2;
+  width: 100%;
+  background-color: var(--bckground);
+  padding: 0.25rem 0;
+
+}
+
+
+/* Galería estilo Pinterest: columnas equilibradas por altura real,
+   calculadas en JS (MasonryGallery) en vez de column-count. */
+.Galeria-mansory{
+    display: flex;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.Galeria-mansory-col{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+
+.Galeria-mansory-item{
+
+    opacity: 0;
+    transform: scale(0.95) translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+
+}
+
+.Galeria-mansory-item.visible{
+  opacity: 1;
+  transform: scale(1) translateY(0);
+
+}
+
+
+
+
+
+.Galeria-imgProyecto{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    object-fit: cover;
+    cursor: pointer;
+}

@@ -1,0 +1,29 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Header } from '../components/Header';
+import { ContactoAnimado } from '../components/ContactoAnimado';
+import logo from '../assets/img/mode-logo.png';
+import img1 from '../assets/img/1.jpg';
+import img2 from '../assets/img/2.jpg';
+import img3 from '../assets/img/3.jpg';
+import img4 from '../assets/img/4.jpg';
+import img5 from '../assets/img/5.jpg';
+
+const logoOptimized = (await getImage({ src: logo, width: 400, format: 'webp' })).src;
+
+const sources = [img1, img2, img3, img4, img5];
+const imagenes = await Promise.all(
+	sources.map(async (src) => (await getImage({ src, width: 900, format: 'webp' })).src)
+);
+---
+
+<BaseLayout
+	title="Contacto"
+	description="Contacta con Mode Estudio, estudio de arquitectura en Valencia. c/Duque de Calabria, 13, 46005 Valencia."
+>
+	<Header logoSrc={logoOptimized} />
+
+	<h1 class="sr-only">Contacto de Mode Estudio, arquitectura en Valencia</h1>
+	<ContactoAnimado client:load imagenes={imagenes} />
+</BaseLayout>
