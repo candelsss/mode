@@ -25,6 +25,10 @@
 
 }
 
+.Header-ul li{
+    list-style: none;
+}
+
 
 .Header-logo{
     width: 100px;
