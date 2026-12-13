@@ -7,7 +7,7 @@ export const ContactoAnimado = ({ imagenes }) => {
 
     useEffect(() => {
         const t1 = setTimeout(() => setShowImage(true), 200);
-        const t2 = setTimeout(() => setShowInfo(true), 1200);
+        const t2 = setTimeout(() => setShowInfo(true), 800);
         return () => {
             clearTimeout(t1);
             clearTimeout(t2);
@@ -18,20 +18,21 @@ export const ContactoAnimado = ({ imagenes }) => {
         <main className="Contacto">
             <div className="Contacto-links">
                 <a
-                    href="mailto:info@mode-studio.es"
-                    className={`Contacto-email ${showInfo ? 'slide-in' : ''}`}
-                    style={{ transitionDelay: '0.5s' }}
-                >
-                    info@mode-studio.es
-                </a>
-                <a
                     className={`Contacto-instagram ${showInfo ? 'slide-in' : ''}`}
                     href="https://www.instagram.com/mode_estudio/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ transitionDelay: '1.8s' }}
+                    style={{ transitionDelay: '0.25s' }}
                 >
                     Instagram
+                </a>
+
+                <a
+                    href="mailto:info@mode-studio.es"
+                    className={`Contacto-email ${showInfo ? 'slide-in' : ''}`}
+                    style={{ transitionDelay: '0.1s', marginTop: '0.5rem' }}
+                >
+                    info@mode-studio.es
                 </a>
             </div>
 
@@ -50,13 +51,13 @@ export const ContactoAnimado = ({ imagenes }) => {
                     </div>
                 </div>
 
-                <address className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '2.3s', fontStyle: 'inherit' }}>
+                <address className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '0.4s', fontStyle: 'inherit' }}>
                     c/Duque de Calabria, 13
                 </address>
-                <p className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '2.3s' }}>
+                <p className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '0.55s' }}>
                     46005,
                 </p>
-                <p className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '2.3s' }}>
+                <p className={`Contacto-direccion ${showInfo ? 'slide-in' : ''}`} style={{ transitionDelay: '0.7s' }}>
                     Valencia
                 </p>
             </div>
