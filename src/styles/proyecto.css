@@ -43,10 +43,17 @@
    calculadas en JS (MasonryGallery) en vez de column-count. */
 .Galeria-mansory{
     display: flex;
+    align-items: flex-start;
     gap: 0.4rem;
     padding: 0;
     margin: 0;
     list-style: none;
+}
+
+/* Desplaza columnas alternas para que el escalonado tipo Pinterest se vea
+   incluso cuando todas las fotos son verticales y de alturas parecidas */
+.Galeria-mansory-col:nth-child(even){
+    margin-top: 2.5rem;
 }
 
 .Galeria-mansory-col{
